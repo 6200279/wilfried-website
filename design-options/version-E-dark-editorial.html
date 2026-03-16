@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Version E — Dark Editorial</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1E1E1E;
+    color: #D8D0C8;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ── Header ─────────────────────────── */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 48px;
+    border-bottom: 1px solid #2E2E2E;
+    background: #1E1E1E;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo-area {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-area img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    opacity: 0.9;
+  }
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #E8E0D5;
+  }
+  .logo-sub {
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: #666058;
+    text-transform: uppercase;
+  }
+  nav {
+    display: flex;
+    gap: 32px;
+  }
+  nav a {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: #7A736B;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: #D8D0C8; }
+  nav a.active { color: #D8D0C8; border-bottom: 1px solid #8A8078; padding-bottom: 2px; }
+
+  /* ── Hero Section ───────────────────── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 88vh;
+  }
+  .hero-left {
+    padding: 80px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid #2E2E2E;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 72px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: #E8E0D5;
+    letter-spacing: -0.5px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: #B8A898;
+  }
+  .hero-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #7A736B;
+    max-width: 320px;
+    font-weight: 300;
+  }
+  .hero-cats {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .hero-cat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-top: 1px solid #2A2A2A;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .hero-cat:last-child { border-bottom: 1px solid #2A2A2A; }
+  .hero-cat:hover .hero-cat-name { color: #E8E0D5; }
+  .hero-cat-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: #B8AFA6;
+    transition: color 0.2s;
+  }
+  .hero-cat-count {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #4A4540;
+  }
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.75) contrast(1.05) saturate(0.9);
+    transition: transform 0.6s ease, filter 0.4s;
+  }
+  .hero-right:hover img {
+    transform: scale(1.02);
+    filter: brightness(0.85) contrast(1.05) saturate(0.95);
+  }
+  .hero-image-caption {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+  }
+
+  /* ── Grid Section ───────────────────── */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 48px 48px 24px;
+    border-bottom: 1px solid #2A2A2A;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    font-style: italic;
+    color: #D8D0C8;
+  }
+  .section-link {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #666058;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid #444038;
+    padding-bottom: 2px;
+  }
+
+  .grid-editorial {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 320px 240px;
+    gap: 2px;
+    background: #141414;
+  }
+  .grid-cell {
+    overflow: hidden;
+    position: relative;
+    background: #222;
+  }
+  .grid-cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.7) contrast(1.08) saturate(0.85);
+    transition: transform 0.5s ease, filter 0.3s;
+  }
+  .grid-cell:hover img {
+    transform: scale(1.04);
+    filter: brightness(0.85) contrast(1.05) saturate(0.95);
+  }
+  .grid-cell.tall { grid-row: span 2; }
+  .grid-cell-label {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+  }
+
+  /* ── Footer strip ───────────────────── */
+  footer {
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #2A2A2A;
+  }
+  .footer-copy {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #4A4540;
+  }
+  .footer-contact {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #666058;
+  }
+
+  /* ── Version badge ──────────────────── */
+  .version-badge {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #D8D0C8;
+    color: #1E1E1E;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    z-index: 200;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="version-badge">VERSION E — DARK EDITORIAL</div>
+
+<header>
+  <div class="logo-area">
+    <img src="/logo.png" alt="Wilfried Overwater logo" />
+    <div class="logo-text">
+      <span class="logo-name">Wilfried Overwater</span>
+      <span class="logo-sub">Photography</span>
+    </div>
+  </div>
+  <nav>
+    <a href="#" class="active">Home</a>
+    <a href="#">Portraits</a>
+    <a href="#">Interiors</a>
+    <a href="#">Flowers</a>
+    <a href="#">Stills</a>
+    <a href="#">Studio</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-left">
+    <div>
+      <h1 class="hero-title">The art of<br><em>seeing</em><br>the world.</h1>
+    </div>
+    <p class="hero-desc">
+      Fine art photography from Amsterdam. Portraits, interiors, flowers, and still life — each image a study in light, form, and silence.
+    </p>
+    <div class="hero-cats">
+      <div class="hero-cat">
+        <span class="hero-cat-name">Portraits</span>
+        <span class="hero-cat-count">View series →</span>
+      </div>
+      <div class="hero-cat">
+        <span class="hero-cat-name">Interiors</span>
+        <span class="hero-cat-count">View series →</span>
+      </div>
+      <div class="hero-cat">
+        <span class="hero-cat-name">Flowers &amp; Plants</span>
+        <span class="hero-cat-count">View series →</span>
+      </div>
+      <div class="hero-cat">
+        <span class="hero-cat-name">Stills</span>
+        <span class="hero-cat-count">View series →</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=900&q=80&fit=crop" alt="Portrait by Wilfried Overwater" />
+    <span class="hero-image-caption">Portraits Series</span>
+  </div>
+</section>
+
+<div class="section-header">
+  <h2 class="section-title">Recent work</h2>
+  <a href="#" class="section-link">View all series</a>
+</div>
+
+<div class="grid-editorial">
+  <div class="grid-cell tall">
+    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=700&q=75&fit=crop" alt="Interior" />
+    <span class="grid-cell-label">Interiors</span>
+  </div>
+  <div class="grid-cell">
+    <img src="https://images.unsplash.com/photo-1457089328109-e5d9bd499191?w=400&q=75&fit=crop" alt="Flowers" />
+    <span class="grid-cell-label">Flowers</span>
+  </div>
+  <div class="grid-cell">
+    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&q=75&fit=crop" alt="Portrait" />
+    <span class="grid-cell-label">Portraits</span>
+  </div>
+  <div class="grid-cell">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75&fit=crop" alt="Still life" />
+    <span class="grid-cell-label">Stills</span>
+  </div>
+  <div class="grid-cell">
+    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=75&fit=crop" alt="Studio" />
+    <span class="grid-cell-label">Studio</span>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-copy">© Wilfried Overwater Photography · Amsterdam</span>
+  <span class="footer-contact">fotografie@wilfriedoverwater.nl · +31 06 5153 2155</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<h2>Homepage layout — both versions side by side</h2>
+<p class="subtitle">Here's how the homepage will look for each version. Click a version to select it as your preferred layout reference.</p>
+
+<div class="split" style="gap:24px; align-items:flex-start;">
+
+  <!-- VERSION A: Dark & Refined -->
+  <div class="mockup" data-choice="version-a" onclick="toggleSelect(this)" style="cursor:pointer; border:2px solid transparent; transition: border-color 0.2s; border-radius:6px;">
+    <div class="mockup-header" style="background:#1a1a1a; color:#888; letter-spacing:2px; font-size:11px;">VERSION A — Dark &amp; Refined</div>
+    <div class="mockup-body" style="background:#111; padding:0; overflow:hidden;">
+      <!-- Nav -->
+      <div style="background:#161616; border-bottom:1px solid #222; padding:10px 16px; display:flex; align-items:center; gap:10px;">
+        <div style="width:24px;height:24px;border-radius:50%;background:#2a2a2a;border:1px solid #444;display:flex;align-items:center;justify-content:center;color:#888;font-size:9px;font-weight:bold;">W</div>
+        <span style="color:#666;font-size:9px;letter-spacing:3px;">FOTOGRAFIE</span>
+        <div style="margin-left:auto;display:flex;gap:10px;">
+          <span style="color:#555;font-size:8px;letter-spacing:1px;">Portraits</span>
+          <span style="color:#555;font-size:8px;letter-spacing:1px;">Interiors</span>
+          <span style="color:#555;font-size:8px;letter-spacing:1px;">Stills</span>
+          <span style="color:#555;font-size:8px;letter-spacing:1px;">Contact</span>
+        </div>
+      </div>
+      <!-- Hero text block -->
+      <div style="padding:18px 16px 10px; border-bottom:1px solid #1e1e1e;">
+        <div style="color:#ccc;font-size:13px;font-weight:300;letter-spacing:4px;margin-bottom:3px;">WILFRIED OVERWATER</div>
+        <div style="color:#555;font-size:9px;letter-spacing:2px;">Photography · Amsterdam</div>
+      </div>
+      <!-- Masonry grid -->
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px; padding:2px;">
+        <div style="background:#1d1d1d;height:70px;position:relative;overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200&q=60" style="width:100%;height:100%;object-fit:cover;opacity:0.85;" />
+        </div>
+        <div style="background:#1d1d1d;height:70px;overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=200&q=60" style="width:100%;height:100%;object-fit:cover;opacity:0.85;" />
+        </div>
+        <div style="background:#1d1d1d;height:70px;overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1490750967868-88df5691cc34?w=200&q=60" style="width:100%;height:100%;object-fit:cover;opacity:0.85;" />
+        </div>
+        <div style="background:#1d1d1d;height:70px;overflow:hidden;grid-column:span 2;">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&q=60" style="width:100%;height:100%;object-fit:cover;opacity:0.85;" />
+        </div>
+        <div style="background:#1d1d1d;height:70px;overflow:hidden;">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=60" style="width:100%;height:100%;object-fit:cover;opacity:0.85;" />
+        </div>
+      </div>
+      <!-- Category labels -->
+      <div style="display:flex; gap:0; border-top:1px solid #1e1e1e; margin-top:2px;">
+        <div style="flex:1;padding:8px;text-align:center;border-right:1px solid #1e1e1e;">
+          <div style="color:#666;font-size:8px;letter-spacing:2px;">PORTRAITS</div>
+        </div>
+        <div style="flex:1;padding:8px;text-align:center;border-right:1px solid #1e1e1e;">
+          <div style="color:#666;font-size:8px;letter-spacing:2px;">INTERIORS</div>
+        </div>
+        <div style="flex:1;padding:8px;text-align:center;">
+          <div style="color:#666;font-size:8px;letter-spacing:2px;">STILLS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERSION C: Immersive -->
+  <div class="mockup" data-choice="version-c" onclick="toggleSelect(this)" style="cursor:pointer; border:2px solid transparent; transition: border-color 0.2s; border-radius:6px;">
+    <div class="mockup-header" style="background:#0d0d0d; color:#666; letter-spacing:2px; font-size:11px;">VERSION C — Immersive &amp; Full-Screen</div>
+    <div class="mockup-body" style="background:#0a0a0a; padding:0; overflow:hidden; position:relative;">
+      <!-- Full-screen hero image -->
+      <div style="position:relative; height:280px; overflow:hidden;">
+        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=70" style="width:100%;height:100%;object-fit:cover;opacity:0.7;" />
+        <div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.5) 100%);"></div>
+        <!-- Floating nav -->
+        <div style="position:absolute;top:0;left:0;right:0;padding:12px 16px;display:flex;align-items:center;">
+          <div style="width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.7);font-size:8px;font-weight:bold;">W</div>
+          <span style="color:rgba(255,255,255,0.5);font-size:8px;letter-spacing:3px;margin-left:8px;">FOTOGRAFIE</span>
+          <div style="margin-left:auto;display:flex;gap:12px;">
+            <span style="color:rgba(255,255,255,0.6);font-size:8px;letter-spacing:1px;">Portraits</span>
+            <span style="color:rgba(255,255,255,0.6);font-size:8px;letter-spacing:1px;">Interiors</span>
+            <span style="color:rgba(255,255,255,0.6);font-size:8px;letter-spacing:1px;">Contact</span>
+          </div>
+        </div>
+        <!-- Center title -->
+        <div style="position:absolute;bottom:24px;left:0;right:0;text-align:center;">
+          <div style="color:rgba(255,255,255,0.95);font-size:14px;font-weight:200;letter-spacing:6px;">WILFRIED OVERWATER</div>
+          <div style="color:rgba(255,255,255,0.4);font-size:8px;letter-spacing:3px;margin-top:4px;">PHOTOGRAPHY</div>
+          <div style="display:flex;justify-content:center;gap:5px;margin-top:10px;">
+            <div style="width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.8);"></div>
+            <div style="width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.3);"></div>
+            <div style="width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.3);"></div>
+            <div style="width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.3);"></div>
+          </div>
+        </div>
+        <div style="position:absolute;left:8px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,0.4);font-size:16px;">‹</div>
+        <div style="position:absolute;right:8px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,0.4);font-size:16px;">›</div>
+      </div>
+      <!-- Category strip at bottom -->
+      <div style="display:flex; border-top:1px solid #1a1a1a;">
+        <div style="flex:1;padding:10px;text-align:center;border-right:1px solid #1a1a1a;">
+          <div style="color:#555;font-size:8px;letter-spacing:2px;">PORTRAITS</div>
+        </div>
+        <div style="flex:1;padding:10px;text-align:center;border-right:1px solid #1a1a1a;">
+          <div style="color:#555;font-size:8px;letter-spacing:2px;">INTERIORS</div>
+        </div>
+        <div style="flex:1;padding:10px;text-align:center;border-right:1px solid #1a1a1a;">
+          <div style="color:#555;font-size:8px;letter-spacing:2px;">FLOWERS</div>
+        </div>
+        <div style="flex:1;padding:10px;text-align:center;">
+          <div style="color:#555;font-size:8px;letter-spacing:2px;">STILLS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div style="margin-top:16px; padding:12px 16px; background:rgba(255,255,255,0.03); border-radius:4px; border:1px solid rgba(255,255,255,0.06);">
+  <p style="color:#888; font-size:12px; margin:0;"><strong style="color:#aaa;">Both versions will include:</strong> Responsive mobile layout · Photo galleries with lightbox · Working contact form · All 9 pages · Placeholder images from Unsplash</p>
+</div>
