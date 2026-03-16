@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portraits — Wilfried Overwater Photography</title>
+  <meta name="description" content="Portrait photography by Wilfried Overwater.">
+  <meta property="og:image" content="images/portraits/portrait-01.jpg">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link rel="canonical" href="https://wilfriedoverwater.nl/portraits.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Wilfried Overwater Photography">
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Wilfried Overwater</span>
+        <span class="nav-logo-sub">Fotografie</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="portraits.html" class="active">Portraits</a></li>
+      <li><a href="interiors.html">Interiors</a></li>
+      <li><a href="flowers.html">Flowers &amp; Plants</a></li>
+      <li><a href="stills.html">Stills</a></li>
+      <li><a href="praxis.html">Praxis</a></li>
+      <li><a href="studio.html">Studio</a></li>
+      <li><a href="route.html">Route</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="nav-overlay" role="dialog" aria-label="Navigation menu">
+    <a href="portraits.html" class="active">Portraits</a>
+    <a href="interiors.html">Interiors</a>
+    <a href="flowers.html">Flowers &amp; Plants</a>
+    <a href="stills.html">Stills</a>
+    <a href="praxis.html">Praxis</a>
+    <a href="studio.html">Studio</a>
+    <a href="route.html">Route</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <a href="index.html" class="gallery-back">&#8592; All work</a>
+  <div class="gallery-container" id="gallery"></div>
+
+  <script src="js/gallery.js"></script>
+  <script>
+    const images = [
+      'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=1600&q=80&fit=crop',
+      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=1600&q=80&fit=crop',
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1600&q=80&fit=crop',
+      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1600&q=80&fit=crop',
+      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=1600&q=80&fit=crop',
+      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1600&q=80&fit=crop',
+      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=1600&q=80&fit=crop',
+      'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=1600&q=80&fit=crop',
+    ];
+    new Gallery(images, document.getElementById('gallery'));
+    const hamburger = document.querySelector('.nav-hamburger');
+    const overlay = document.querySelector('.nav-overlay');
+    hamburger.addEventListener('click', () => {
+      const open = overlay.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+    });
+    overlay.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        overlay.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>
