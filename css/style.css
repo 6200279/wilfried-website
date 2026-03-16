@@ -37,7 +37,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
   display: flex;
   align-items: center;
   padding: 20px 32px;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, transparent 100%);
+  background: linear-gradient(to bottom, var(--nav-scrim) 0%, transparent 100%);
 }
 .nav-logo {
   display: flex;
@@ -132,7 +132,11 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
   transition: color var(--transition-fast);
 }
 .nav-overlay a:hover,
-.nav-overlay a.active { color: var(--text-primary); }
+.nav-overlay a.active {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 
 @media (max-width: 768px) {
   .nav-links { display: none; }
