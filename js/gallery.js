@@ -119,6 +119,11 @@ class Gallery {
     } else if (this.counterEl) {
       this.counterEl.textContent = (this.current + 1) + ' / ' + this.total;
     }
+
+    this.container.dispatchEvent(new CustomEvent('slidechange', {
+      bubbles: true,
+      detail: { index: this.current },
+    }));
   }
 
   goto(index) { this._show(index); }

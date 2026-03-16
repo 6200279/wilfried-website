@@ -70,7 +70,22 @@
       'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80&fit=crop',
       'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80&fit=crop',
     ];
-    new Gallery(homeImages, document.getElementById('home-gallery'));
+    const homeGallery = new Gallery(homeImages, document.getElementById('home-gallery'));
+
+    // Wire category strip as slide indicators
+    const categoryLinks = document.querySelectorAll('.category-strip a');
+    categoryLinks.forEach((link, i) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        homeGallery.goto(i);
+      });
+    });
+    document.getElementById('home-gallery').addEventListener('slidechange', (e) => {
+      categoryLinks.forEach((link, i) => {
+        link.classList.toggle('active', i === e.detail.index);
+      });
+    });
+    categoryLinks[0].classList.add('active');
 
     const hamburger = document.querySelector('.nav-hamburger');
     const overlay = document.querySelector('.nav-overlay');
