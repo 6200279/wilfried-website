@@ -74,12 +74,7 @@
 
     // Wire category strip as slide indicators
     const categoryLinks = document.querySelectorAll('.category-strip a');
-    categoryLinks.forEach((link, i) => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        homeGallery.goto(i);
-      });
-    });
+    // Clicks navigate to the gallery page (default link behaviour kept)
     document.getElementById('home-gallery').addEventListener('slidechange', (e) => {
       categoryLinks.forEach((link, i) => {
         link.classList.toggle('active', i === e.detail.index);
