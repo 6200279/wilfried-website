@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Wilfried Overwater Photography</title>
+  <meta name="description" content="Get in touch with Wilfried Overwater for commissions and enquiries.">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link rel="canonical" href="https://wilfriedoverwater.nl/contact.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Wilfried Overwater Photography">
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Wilfried Overwater</span>
+        <span class="nav-logo-sub">Fotografie</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="portraits.html">Portraits</a></li>
+      <li><a href="interiors.html">Interiors</a></li>
+      <li><a href="flowers.html">Flowers &amp; Plants</a></li>
+      <li><a href="stills.html">Stills</a></li>
+      <li><a href="praxis.html">Praxis</a></li>
+      <li><a href="studio.html">Studio</a></li>
+      <li><a href="route.html">Route</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="nav-overlay" role="dialog" aria-label="Navigation menu">
+    <a href="portraits.html">Portraits</a>
+    <a href="interiors.html">Interiors</a>
+    <a href="flowers.html">Flowers &amp; Plants</a>
+    <a href="stills.html">Stills</a>
+    <a href="praxis.html">Praxis</a>
+    <a href="studio.html">Studio</a>
+    <a href="route.html">Route</a>
+    <a href="contact.html" class="active">Contact</a>
+  </div>
+
+  <div class="contact-page">
+    <div class="contact-bg">
+      <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=1600&q=80&fit=crop" alt="">
+    </div>
+    <div class="contact-card">
+      <h1>Contact</h1>
+      <div class="contact-details">
+        <div><a href="tel:+31651532155">+31 06 5153 2155</a></div>
+        <div><a href="tel:+310297343430">+31 0297-343430</a> (studio)</div>
+        <div><a href="mailto:fotografie@wilfriedoverwater.nl">fotografie@wilfriedoverwater.nl</a></div>
+      </div>
+
+      <!-- Replace YOUR_FORM_ID with your Formspree form ID -->
+      <form
+        class="contact-form"
+        action="https://formspree.io/f/YOUR_FORM_ID"
+        method="POST"
+        id="contact-form"
+        novalidate>
+        <div>
+          <label for="name">Name *</label>
+          <input type="text" id="name" name="name" required autocomplete="name">
+        </div>
+        <div>
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
+        <div>
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject">
+        </div>
+        <div>
+          <label for="message">Message *</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <p class="contact-error" id="form-error" role="alert"></p>
+        <button type="submit" class="contact-submit" id="form-submit">Send message</button>
+      </form>
+
+      <div class="contact-success" id="form-success">
+        <p>Thank you &mdash; I'll be in touch soon.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const hamburger = document.querySelector('.nav-hamburger');
+    const overlay = document.querySelector('.nav-overlay');
+    hamburger.addEventListener('click', () => {
+      const open = overlay.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+    });
+    overlay.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        overlay.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const form = document.getElementById('contact-form');
+    const submitBtn = document.getElementById('form-submit');
+    const errorEl = document.getElementById('form-error');
+    const successEl = document.getElementById('form-success');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorEl.classList.remove('show');
+
+      const name = form.elements['name'].value.trim();
+      const email = form.elements['email'].value.trim();
+      const message = form.elements['message'].value.trim();
+
+      if (!name || !email || !message) {
+        errorEl.textContent = 'Please fill in all required fields.';
+        errorEl.classList.add('show');
+        return;
+      }
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!emailOk) {
+        errorEl.textContent = 'Please enter a valid email address.';
+        errorEl.classList.add('show');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending\u2026';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (res.ok) {
+          form.style.display = 'none';
+          successEl.classList.add('show');
+        } else {
+          throw new Error('server');
+        }
+      } catch (_) {
+        errorEl.textContent = 'Something went wrong \u2014 please email fotografie@wilfriedoverwater.nl directly.';
+        errorEl.classList.add('show');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send message';
+      }
+    });
+  </script>
+</body>
+</html>

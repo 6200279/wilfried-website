@@ -261,3 +261,149 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
   .category-strip { gap: 16px; flex-wrap: wrap; padding: 12px 16px 16px; }
   .category-strip a { font-size: 8px; }
 }
+
+/* ── Info Pages ────────────────────────────────── */
+.info-page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 80px 48px 60px;
+}
+.info-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.info-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.4);
+}
+.info-content { max-width: 520px; }
+.info-content h1 {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+.info-content p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-primary);
+  font-weight: 300;
+  margin-bottom: 12px;
+}
+.info-content a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition-fast);
+}
+.info-content a:hover { color: var(--text-primary); }
+
+/* Route map panel */
+.route-map {
+  position: absolute;
+  top: 80px; right: 48px; bottom: 60px;
+  width: 45%;
+  border: 1px solid rgba(255,255,255,0.1);
+  overflow: hidden;
+}
+.route-map iframe {
+  width: 100%; height: 100%;
+  border: 0;
+  filter: grayscale(1) invert(0.88) contrast(0.9);
+}
+
+@media (max-width: 768px) {
+  .info-page { position: relative; min-height: 100vh; padding: 100px 24px 40px; align-items: flex-start; overflow-y: auto; }
+  .route-map { position: relative; right: auto; top: auto; width: 100%; height: 240px; margin-top: 24px; }
+}
+
+/* ── Contact Page ──────────────────────────────── */
+.contact-page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 32px 40px;
+  overflow-y: auto;
+}
+.contact-bg {
+  position: absolute; inset: 0; z-index: -1;
+}
+.contact-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.25);
+}
+.contact-card { width: 100%; max-width: 480px; }
+.contact-card h1 {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+}
+.contact-details {
+  margin-bottom: 32px;
+  font-size: 13px;
+  line-height: 2;
+  color: var(--text-secondary);
+}
+.contact-details a:hover { color: var(--text-primary); }
+
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+.contact-form label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 4px;
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 300;
+  padding: 12px 14px;
+  min-height: 44px;
+  border-radius: 2px;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+.contact-form input:focus,
+.contact-form textarea:focus { border-color: rgba(255,255,255,0.35); }
+.contact-form textarea { resize: vertical; min-height: 120px; }
+
+.contact-submit {
+  margin-top: 8px;
+  padding: 14px 32px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: var(--text-primary);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+  align-self: flex-start;
+  min-height: 44px;
+}
+.contact-submit:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.6); }
+.contact-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.contact-success { display: none; text-align: center; padding: 32px 0; }
+.contact-success.show { display: block; }
+.contact-success p { color: var(--text-secondary); font-size: 13px; line-height: 1.8; }
+
+.contact-error { display: none; color: #e07070; font-size: 12px; margin-top: -8px; }
+.contact-error.show { display: block; }

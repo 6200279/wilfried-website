@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Route — Wilfried Overwater Photography</title>
+  <meta name="description" content="Find Wilfried Overwater Photography in Amsterdam.">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link rel="canonical" href="https://wilfriedoverwater.nl/route.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Wilfried Overwater Photography">
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Wilfried Overwater</span>
+        <span class="nav-logo-sub">Fotografie</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="portraits.html">Portraits</a></li>
+      <li><a href="interiors.html">Interiors</a></li>
+      <li><a href="flowers.html">Flowers &amp; Plants</a></li>
+      <li><a href="stills.html">Stills</a></li>
+      <li><a href="praxis.html">Praxis</a></li>
+      <li><a href="studio.html">Studio</a></li>
+      <li><a href="route.html" class="active">Route</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="nav-overlay" role="dialog" aria-label="Navigation menu">
+    <a href="portraits.html">Portraits</a>
+    <a href="interiors.html">Interiors</a>
+    <a href="flowers.html">Flowers &amp; Plants</a>
+    <a href="stills.html">Stills</a>
+    <a href="praxis.html">Praxis</a>
+    <a href="studio.html">Studio</a>
+    <a href="route.html" class="active">Route</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="info-page">
+    <div class="info-bg">
+      <img src="https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=1600&q=80&fit=crop" alt="">
+    </div>
+    <div class="info-content">
+      <h1>Route</h1>
+      <p>Wilfried Overwater Photography<br>Amsterdam, The Netherlands</p>
+      <p>Studio: <a href="tel:+310297343430">+31 0297-343430</a><br>
+         Mobile: <a href="tel:+31651532155">+31 06 5153 2155</a></p>
+      <p><a href="mailto:fotografie@wilfriedoverwater.nl">fotografie@wilfriedoverwater.nl</a></p>
+    </div>
+    <div class="route-map">
+      <iframe
+        src="https://maps.google.com/maps?q=Amsterdam,Netherlands&output=embed"
+        title="Location map"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+
+  <script>
+    const hamburger = document.querySelector('.nav-hamburger');
+    const overlay = document.querySelector('.nav-overlay');
+    hamburger.addEventListener('click', () => {
+      const open = overlay.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+    });
+    overlay.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        overlay.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>
